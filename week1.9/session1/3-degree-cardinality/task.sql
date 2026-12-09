@@ -11,4 +11,26 @@
 .schema customers
 
 -- And to see a count of the total number of tuples
-SELECT COUNT(*) as Cardinality FROM customers; 
+-- degree = number of columns, cardinality = number of rows
+
+-- customers has 7 columns
+SELECT COUNT(*) as Cardinality FROM customers;
+
+-- restaurants has 5 columns
+.schema restaurants
+SELECT COUNT(*) as Cardinality FROM restaurants;
+
+-- menu_items has 5 columns
+SELECT COUNT(*) as Cardinality FROM menu_items;
+
+-- drivers has 4 columns
+SELECT COUNT(*) as Cardinality FROM drivers;
+
+-- orders has 7 columns
+SELECT COUNT(*) as Cardinality FROM orders;
+
+-- order_items has 3 columns (and a composite primary key)
+SELECT COUNT(*) as Cardinality FROM order_items;
+
+-- reviews has 4 columns
+SELECT COUNT(*) as Cardinality FROM reviews; 

@@ -17,8 +17,26 @@ def test_point_distance_to():
     
     # complete the implementation for
     # testing distance_to()
-    
+    assert p1.distance_to(p2) == 5.0
+    assert p2.distance_to(p1) == 5.0
+
 
 # Write test functions to test the __init__(), 
 # area() and perimeter() methods in Circle class
 # you can use the default value for centre coordinates
+
+import math
+
+def test_circle_init():
+    c = Circle(4)
+    assert c.radius == 4
+    assert c.centre.x == 0.0
+    assert c.centre.y == 0.0
+
+def test_circle_area():
+    c = Circle(2)
+    assert c.area() == math.pi * 4
+
+def test_circle_perimeter():
+    c = Circle(2)
+    assert c.perimeter() == 2.0 * math.pi * 2

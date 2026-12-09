@@ -6,6 +6,6 @@ Hint: consider both positive and negative integers
 
 | list data | Values |
 | --- | --- |
-| Empty list | |
-| Single integer list  | |
-| Multiple integer list |  |
+| Empty list | `[]` should give None |
+| Single integer list  | `[7]` and `[-4]` |
+| Multiple integer list | `[1, 2, 3]` and `[10, -3, -2]` |

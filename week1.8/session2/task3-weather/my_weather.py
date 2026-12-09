@@ -21,6 +21,9 @@ response = httpx.get(url)
 
 # status code (should be checked)
 print(response.status_code)
+if response.status_code != 200:
+    print("GET failed, stopping")
+    raise SystemExit
 
 # json data
 data = response.json()
@@ -37,15 +40,22 @@ print(temp_data)
 
 df = pd.DataFrame(temp_data)
 
+# note that temperature is in Farenheit (F)
+# convert to Celcius before plotting
+for col in ["tempmin", "temp", "tempmax"]:
+    df[col] = (df[col] - 32) * 5 / 9
+
 # using matplotlib plot the 3 data sets: (tempmin,temp,tempmax) as line graphs
 
-df.plot()
+df[["tempmin", "temp", "tempmax"]].plot()
+
+# annotate the graph with axis labels
+plt.xlabel("day")
+plt.ylabel("temperature (C)")
+plt.title("Leeds temperature")
+plt.legend()
 
 plt.show()
 
-# annotate the graph with axis labels
-
-# note that temperature is in Farenheit (F)
-# convert to Celcius before plotting 
-
-# using the documentation explore other data, eg. rainfall  
+# rainfall would be another elements= list, e.g. precip, but I haven't
+# queried that yet so I don't use up the free API calls  
