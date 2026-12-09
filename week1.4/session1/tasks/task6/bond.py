@@ -12,11 +12,18 @@ def isBond(intList):
     in the specified order.
     """
 
-    # pass is a Python keyword used as a placeholder for future code,
-    # meaning you need to delete pass to write your code.
-    # Nothing happens when pass is executed.
+    found_first_zero = False
+    found_second_zero = False
 
-    pass     # delete pass to write your code
+    for number in intList:
+        if not found_first_zero and number == 0:
+            found_first_zero = True
+        elif found_first_zero and not found_second_zero and number == 0:
+            found_second_zero = True
+        elif found_second_zero and number == 7:
+            return True
+
+    return False
 
 # Check if the following lines of code produce the correct output
 print(isBond([1, 2, 4, 0, 0, 7, 5]))   # True

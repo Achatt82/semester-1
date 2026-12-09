@@ -11,6 +11,16 @@
 # function implementation
 
 def mystery_func(string):
+    """
+    Counts how many uppercase and lowercase letters are in a string.
+    Digits, spaces and punctuation are ignored.
+
+    Args:
+        string (str): The text to inspect.
+
+    Returns:
+        tuple: (uppercase count, lowercase count), both integers.
+    """
     upper = 0
     lower = 0
 
@@ -34,5 +44,8 @@ print(mystery_func("ABC"))
 # Uncomment the lines of code one by one and run the program
 # to see if you are right?
 
-# print(mystery_func("X"))
-# print(mystery_func("[2, 3]"))
+# "X" has one uppercase letter, so this should print (1, 0)
+print(mystery_func("X"))
+
+# none of these characters are letters, so this should print (0, 0)
+print(mystery_func("[2, 3]"))

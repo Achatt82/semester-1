@@ -33,6 +33,29 @@ def income_tax_calculator(annual_income):
         one decimal point. You can use the round() function,
         e.g round(tax, 1) 0.0 if annual_income is not a positive integer.
     """
+    if not isinstance(annual_income, (int, float)) or isinstance(annual_income, bool):
+        return 0.0
+    if annual_income <= 0:
+        return 0.0
+
+    allowance = 12570
+    basic_limit = 50270
+    higher_limit = 125140
+    tax = 0.0
+
+    if annual_income > allowance:
+        basic_income = min(annual_income, basic_limit) - allowance
+        tax += basic_income * 0.20
+
+    if annual_income > basic_limit:
+        higher_income = min(annual_income, higher_limit) - basic_limit
+        tax += higher_income * 0.40
+
+    if annual_income > higher_limit:
+        additional_income = annual_income - higher_limit
+        tax += additional_income * 0.45
+
+    return round(tax, 1)
 
 
 # Check if the following lines produce the correct output

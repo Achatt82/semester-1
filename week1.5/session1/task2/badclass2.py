@@ -1,7 +1,10 @@
 # Another bad class implementation
 
 # What does the runtime error mean?
+# The constructor runs, but x and y are local variables. They are not stored
+# on the object, so print(p.x) raises AttributeError.
 # How do we fix the code?
+# Assign the coordinates to self.x and self.y.
 
 class Point:
     """

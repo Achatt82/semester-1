@@ -21,6 +21,25 @@ def most_frequent_string(votes):
     # Hint 1: You can complete this task with for loops or comprehensions 
     # Hint 2: Think about the properties of the various collection-types
 
+    if not votes:
+        return None, None
+
+    counts = {}
+    for vote in votes:
+        if vote in counts:
+            counts[vote] += 1
+        else:
+            counts[vote] = 1
+
+    most_common = None
+    highest = 0
+    for item, count in counts.items():
+        if count > highest:
+            most_common = item
+            highest = count
+
+    return most_common, highest
+
 
 fruit = ['date', 'apple', 'cherry', 'date', 'apple', 'apple', 'elderberry',
          'date', 'elderberry', 'elderberry', 'date', 'banana']

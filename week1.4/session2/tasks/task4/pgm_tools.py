@@ -31,6 +31,13 @@ def writePGM( filename, image ):
     # open a file for writing
     # write the data in PGM format
     # don't forget the PGM code "P2"
+    with open(filename, "w") as f:
+        f.write("P2\n")
+        f.write(f"{width} {height}\n")
+        f.write(f"{max_gray}\n")
+        for row in pixels:
+            line = " ".join(str(pixel) for pixel in row)
+            f.write(line + "\n")
 
     return
 
@@ -42,9 +49,9 @@ def invertPGM( image ):
     '''
     width,height,max_gray,pixels = image  # unpack the tuple
 
-    # your code
-    # create a new pixel array of inverted data 
-    inverted = []  # you can use a similar nested comprehension to the readPGM() function
+    # create a new pixel array of inverted data
+    # use the image maximum so values stay inside the allowed range
+    inverted = [[max_gray - pixel for pixel in row] for row in pixels]
     
     return width,height,max_gray,inverted
 
@@ -56,3 +63,8 @@ print(f"Image with width {image[0]} and height {image[1]}")
 print(f"{image[3]}")
 
 # write further code to test your own functions
+writePGM("images/feep_copy.pgm", image)
+
+inverted_image = invertPGM(image)
+print(f"Inverted pixels: {inverted_image[3]}")
+writePGM("images/feep_inverted.pgm", inverted_image)
